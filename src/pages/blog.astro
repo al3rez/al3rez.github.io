@@ -11,13 +11,13 @@ const posts = (await getCollection("posts"))
   .sort((a, b) => getPostDate(b).getTime() - getPostDate(a).getTime());
 ---
 
-<Layout title="Blog — al3rez" description="Posts on software, systems, and the craft of building things.">
+<Layout title="Blog — al3rez" description="Posts about software and the tools I build for myself.">
   <BriefHero
     title="Archive"
     painting={3}
     edgeLeft={`${posts.length} POSTS`}
     edgeRight="AL3REZ.COM"
-    blurb="Everything I've written, newest first. Mostly tools I built because the existing ones annoyed me."
+    blurb="These are all my posts, newest first. Most are about tools I built because the existing ones annoyed me."
   />
   <main class="content">
     <section class="brief-section">

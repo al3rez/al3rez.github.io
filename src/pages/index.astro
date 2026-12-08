@@ -13,32 +13,32 @@ const posts = (await getCollection("posts"))
 const [latest] = posts;
 
 const building = [
-  { href: "https://humano.ai", label: "Lead engineering at Humano", source: "humano.ai", text: "Product owner and tech lead on client projects. I still write the production code, run hiring, and manage two QA and two forward deployed engineers." },
-  { href: "https://bumi.com.my", label: "Keep Bumi's lending platform honest", source: "bumi.com.my", text: "Loan origination, verification and KYC for Malaysian consumer lending, live since July 2026. An LLM reads payslips, a deterministic score sends doubtful ones to a human, and nothing is auto-rejected." },
-  { href: "https://humano.ai", label: "Ship the Equisoft RFP platform", source: "humano.ai", text: "Answers drawn from 1,200+ approved Q&As. Exact matches skip the LLM, a Claude verifier flags unsupported claims, and it runs on Azure in Canada for data residency." },
-  { href: "https://humano.ai", label: "Build Wildchild AI OS", source: "humano.ai", text: "Humano's multi-tenant agent platform on GKE. Led the move from Python to C# and ASP.NET Core, and removed 37K+ lines of Python on the way." },
-  { href: "https://livetwin.ai", label: "Grow livetwin.ai", source: "livetwin.ai", text: "AI video digital twins. I built the middleware: a tool-calling agent, reranked retrieval, and a 25-tool MCP server." },
-  { href: "https://admix.software", label: "Keep admix.software moving", source: "admix.software", text: "Bootstrapped to 500+ users in a year. Started as a Chrome extension, now a web app with 300+ frontier models." },
+  { href: "https://humano.ai", label: "Lead engineering at Humano", source: "humano.ai", text: "I'm the product owner and tech lead on client projects. I manage two QA engineers and two forward deployed engineers, and I run hiring." },
+  { href: "https://bumi.com.my", label: "Run Bumi's lending platform", source: "bumi.com.my", text: "I built the loan origination, verification and KYC platform for a Malaysian consumer lender. It has been live since July 2026. An LLM reads payslips and bank statements, and a deterministic score sends doubtful ones to a person. Nothing gets rejected automatically." },
+  { href: "https://humano.ai", label: "Ship the Equisoft RFP platform", source: "humano.ai", text: "It drafts RFP answers from 1,200+ approved Q&As. Exact matches skip the LLM. A Claude verifier flags claims the sources don't support. It runs on Azure in Canada because the banks need their data kept there." },
+  { href: "https://humano.ai", label: "Build Wildchild AI OS", source: "humano.ai", text: "This is Humano's multi-tenant agent platform, running on GKE. I led the move from Python to C# and ASP.NET Core, which deleted 37K+ lines of Python." },
+  { href: "https://livetwin.ai", label: "Grow livetwin.ai", source: "livetwin.ai", text: "LiveTwin makes AI video digital twins. I built its middleware, including a tool-calling agent and a 25-tool MCP server." },
+  { href: "https://admix.software", label: "Keep admix.software moving", source: "admix.software", text: "I bootstrapped it to 500+ users in its first year. It started as a Chrome extension and is now a web app with 300+ models." },
 ];
 
 const experience = [
-  { org: "Humano", role: "Engineering Lead / Forward Deployed Engineer", years: "2024–now", active: true, text: "LiveTwin, Wildchild, Bumi and Equisoft. Claude systems that ship with regression suites, tracing, human review and alerting." },
-  { org: "Fyndry", role: "Founder, side project", years: "2025–now", active: true, text: "Staff ask for changes in Slack; Claude Code agents work in isolated Kubernetes sandboxes, open PRs, check CI and report back." },
-  { org: "AstroMVP", role: "Founder & CEO", years: "2024–2025", text: "MVPs for 50+ funded startups whose founders raised $28M in total. First versions usually shipped in 14 days." },
-  { org: "Bounty Media", role: "Senior Product Engineer", years: "2022–2025", text: "Paywall features for 1–3 million daily users, on NestJS and Next.js." },
-  { org: "Upwork", role: "Senior Full-stack Developer", years: "2021–2023", text: "50+ clients across the US, Canada and the UK. Top Rated Plus, $150K+ earned." },
-  { org: "Rabbit Care, Senna Labs, Oozou, OKKAMI", role: "Engineering Manager, Solutions Architect, Engineer", years: "2018–2022", text: "Bangkok. Go and gRPC microservices, Rails platforms, payment integrations, and a lot of legacy cleanup." },
-  { org: "Various companies", role: "Web Developer", years: "2013–2018", text: "Sydney. Around 100 applications for businesses in Australia, the Netherlands and Germany." },
+  { org: "Humano", role: "Engineering Lead / Forward Deployed Engineer", years: "2024–now", active: true, text: "I lead engineering on LiveTwin, Wildchild, Bumi and Equisoft. Every Claude system we ship has regression tests, tracing, human review and alerts." },
+  { org: "Fyndry", role: "Founder, side project", years: "2025–now", active: true, text: "People at Humano ask for code changes in Slack. Claude Code agents make the change in an isolated Kubernetes sandbox, open a pull request, check CI and report back." },
+  { org: "AstroMVP", role: "Founder & CEO", years: "2024–2025", text: "I built MVPs for 50+ funded startups. Their founders raised $28M in total. A first version usually shipped in 14 days." },
+  { org: "Bounty Media", role: "Senior Product Engineer", years: "2022–2025", text: "I built paywall features for 1 to 3 million daily users, on NestJS and Next.js." },
+  { org: "Upwork", role: "Senior Full-stack Developer", years: "2021–2023", text: "I shipped software for 50+ clients in the US, Canada and the UK, earned Top Rated Plus status and made over $150K." },
+  { org: "Rabbit Care, Senna Labs, Oozou, OKKAMI", role: "Engineering Manager, Solutions Architect, Engineer", years: "2018–2022", text: "In Bangkok I led two Go microservice teams, refactored Rails apps and wired up payment providers. Most of it was cleaning up old code." },
+  { org: "Various companies", role: "Web Developer", years: "2013–2018", text: "In Sydney I built about 100 applications for businesses in Australia, the Netherlands and Germany." },
 ];
 ---
 
 <Layout
   title="Alireza Bashiri, applied AI engineer and engineering lead at Humano"
-  description="Alireza Bashiri is an applied AI engineer and engineering lead at Humano in Bangkok, shipping Claude systems for consumer lending and insurance software. 12+ years in software, MVPs for 50+ startups."
+  description="Alireza Bashiri is an applied AI engineer and engineering lead at Humano in Bangkok. He builds Claude systems for consumer lending and insurance software, and has built MVPs for 50+ startups."
 >
   <BriefHero
     liveNoun="Log"
-    blurb="I'm Alireza Bashiri, an applied AI engineer and engineering lead at <a href='https://humano.ai'>Humano</a>, in Bangkok. I build Claude systems for lending and insurance that still work after handover. 12+ years in, and I still write the production code."
+    blurb="I'm Alireza Bashiri, an applied AI engineer and engineering lead at <a href='https://humano.ai'>Humano</a>, in Bangkok. I build Claude systems for lending and insurance that keep working after I hand them over. I've been writing software for 12 years and I still write the production code."
   />
 
   <main class="content">
