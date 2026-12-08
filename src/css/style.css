@@ -16,7 +16,7 @@
   --tag-active-bg: #1c1a16;
   --tag-active-ink: #f6f3ec;
 
-  --serif: "Instrument Serif", "Iowan Old Style", "Times New Roman", serif;
+  --serif: "Exposure VAR", Georgia, "Times New Roman", serif;
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
@@ -196,7 +196,7 @@ video {
 .hero-the {
   font-family: var(--serif);
   font-style: italic;
-  font-size: 28px;
+  font-size: 24px;
   line-height: 1;
   margin-bottom: 4px;
   text-shadow: 0 1px 18px rgba(0, 0, 0, 0.25);
@@ -206,15 +206,15 @@ video {
   margin: 0;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(44px, 11vw, 76px);
-  line-height: 0.92;
-  letter-spacing: -0.015em;
+  font-size: clamp(40px, 9vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.02em;
   text-shadow: 0 1px 24px rgba(0, 0, 0, 0.25);
 }
 
 .hero--compact .hero-day {
-  font-size: clamp(30px, 6.4vw, 46px);
-  line-height: 1;
+  font-size: clamp(26px, 5vw, 36px);
+  line-height: 1.12;
   max-width: 18ch;
 }
 
@@ -230,8 +230,8 @@ video {
 .brief-blurb {
   margin: 0;
   font-family: var(--serif);
-  font-size: 23px;
-  line-height: 1.28;
+  font-size: 19px;
+  line-height: 1.45;
   color: var(--ink);
 }
 
@@ -268,7 +268,7 @@ video {
   margin: 0 0 18px;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: 30px;
+  font-size: 25px;
   line-height: 1.1;
   letter-spacing: -0.005em;
 }
@@ -305,8 +305,8 @@ video {
   margin: 0 0 8px;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: 28px;
-  line-height: 1.12;
+  font-size: 22px;
+  line-height: 1.25;
 }
 
 .push-text {
@@ -351,8 +351,8 @@ video {
 .push-star-text {
   position: relative;
   font-family: var(--serif);
-  font-size: 21px;
-  line-height: 0.95;
+  font-size: 17px;
+  line-height: 1.05;
   text-align: center;
 }
 
@@ -644,15 +644,15 @@ video {
 }
 
 .post-content h2 {
-  font-size: 30px;
+  font-size: 25px;
 }
 
 .post-content h3 {
-  font-size: 24px;
+  font-size: 20px;
 }
 
 .post-content h4 {
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .post-content strong {
@@ -675,7 +675,7 @@ video {
   padding: 2px 0 2px 18px;
   border-left: 2px solid var(--accent);
   font-family: var(--serif);
-  font-size: 21px;
+  font-size: 18px;
   line-height: 1.4;
   color: var(--ink);
 }
@@ -782,8 +782,8 @@ td img:only-child {
 .brief-footer__credit {
   margin: 0;
   font-family: var(--serif);
-  font-size: 22px;
-  line-height: 1.6;
+  font-size: 18px;
+  line-height: 1.9;
 }
 
 .brief-footer__muted {
@@ -893,7 +893,7 @@ td img:only-child {
   }
 
   .brief-blurb {
-    font-size: 21px;
+    font-size: 18px;
   }
 
   .brief-section--boxed {
@@ -910,7 +910,7 @@ td img:only-child {
   }
 
   .brief-footer__credit {
-    font-size: 19px;
+    font-size: 17px;
   }
 }
 
