@@ -13,21 +13,32 @@ const posts = (await getCollection("posts"))
 const [latest] = posts;
 
 const building = [
-  { href: "https://humano.ai", label: "Founding AI engineer at humano.ai", source: "humano.ai", text: "RAG, AI avatar generation, low latency realtime systems, and agentic workflows. Most of my days go here." },
-  { href: "https://livetwin.ai", label: "Ship livetwin.ai", source: "livetwin.ai", text: "One of the AI products we're building at Humano: a realtime twin you can actually talk to." },
-  { href: "https://admix.software", label: "Keep admix.software moving", source: "admix.software", text: "Something I founded and still build on the side, web app and native iOS." },
-  { href: "https://astromvp.com", label: "Help founders ship with astromvp.com", source: "astromvp.com", text: "A studio for getting AI products from idea to launch, fast." },
-  { href: "https://adworthy.ai", label: "Tune adworthy.ai", source: "adworthy.ai", text: "Another one I founded, alongside a few other projects that live on my GitHub." },
+  { href: "https://humano.ai", label: "Lead engineering at Humano", source: "humano.ai", text: "Product owner and tech lead on client projects. I still write the production code, run hiring, and manage two QA and two forward deployed engineers." },
+  { href: "https://bumi.com.my", label: "Keep Bumi's lending platform honest", source: "bumi.com.my", text: "Loan origination, verification and KYC for Malaysian consumer lending, live since July 2026. An LLM reads payslips, a deterministic score sends doubtful ones to a human, and nothing is auto-rejected." },
+  { href: "https://humano.ai", label: "Ship the Equisoft RFP platform", source: "humano.ai", text: "Answers drawn from 1,200+ approved Q&As. Exact matches skip the LLM, a Claude verifier flags unsupported claims, and it runs on Azure in Canada for data residency." },
+  { href: "https://humano.ai", label: "Build Wildchild AI OS", source: "humano.ai", text: "Humano's multi-tenant agent platform on GKE. Led the move from Python to C# and ASP.NET Core, and removed 37K+ lines of Python on the way." },
+  { href: "https://livetwin.ai", label: "Grow livetwin.ai", source: "livetwin.ai", text: "AI video digital twins. I built the middleware: a tool-calling agent, reranked retrieval, and a 25-tool MCP server." },
+  { href: "https://admix.software", label: "Keep admix.software moving", source: "admix.software", text: "Bootstrapped to 500+ users in a year. Started as a Chrome extension, now a web app with 300+ frontier models." },
+];
+
+const experience = [
+  { org: "Humano", role: "Engineering Lead / Forward Deployed Engineer", years: "2024–now", active: true, text: "LiveTwin, Wildchild, Bumi and Equisoft. Claude systems that ship with regression suites, tracing, human review and alerting." },
+  { org: "Fyndry", role: "Founder, side project", years: "2025–now", active: true, text: "Staff ask for changes in Slack; Claude Code agents work in isolated Kubernetes sandboxes, open PRs, check CI and report back." },
+  { org: "AstroMVP", role: "Founder & CEO", years: "2024–2025", text: "MVPs for 50+ funded startups whose founders raised $28M in total. First versions usually shipped in 14 days." },
+  { org: "Bounty Media", role: "Senior Product Engineer", years: "2022–2025", text: "Paywall features for 1–3 million daily users, on NestJS and Next.js." },
+  { org: "Upwork", role: "Senior Full-stack Developer", years: "2021–2023", text: "50+ clients across the US, Canada and the UK. Top Rated Plus, $150K+ earned." },
+  { org: "Rabbit Care, Senna Labs, Oozou, OKKAMI", role: "Engineering Manager, Solutions Architect, Engineer", years: "2018–2022", text: "Bangkok. Go and gRPC microservices, Rails platforms, payment integrations, and a lot of legacy cleanup." },
+  { org: "Various companies", role: "Web Developer", years: "2013–2018", text: "Sydney. Around 100 applications for businesses in Australia, the Netherlands and Germany." },
 ];
 ---
 
 <Layout
-  title="Alireza Bashiri, founding AI engineer at Humano.ai"
-  description="Alireza Bashiri is a founding AI engineer at Humano.ai, working on RAG, AI avatar generation, low latency realtime systems, and agentic workflows."
+  title="Alireza Bashiri, applied AI engineer and engineering lead at Humano"
+  description="Alireza Bashiri is an applied AI engineer and engineering lead at Humano in Bangkok, shipping Claude systems for consumer lending and insurance software. 12+ years in software, MVPs for 50+ startups."
 >
   <BriefHero
     liveNoun="Log"
-    blurb="I'm Alireza Bashiri, a founding AI engineer at <a href='https://humano.ai'>humano.ai</a>. I write here about the tools I build for myself and the systems I build for work."
+    blurb="I'm Alireza Bashiri, an applied AI engineer and engineering lead at <a href='https://humano.ai'>Humano</a>, in Bangkok. I build Claude systems for lending and insurance that still work after handover. 12+ years in, and I still write the production code."
   />
 
   <main class="content">
@@ -75,6 +86,31 @@ const building = [
                     </h3>
                   </div>
                   <p class="todo-context">{b.text}</p>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="brief-section">
+      <h2 class="section-title">Where I've worked</h2>
+      <div class="section-body">
+        {
+          experience.map((e, i) => (
+            <article class="item">
+              <span class="item-num">{String(i + 1).padStart(2, "0")}</span>
+              <div class="item-body">
+                <div class="item-head">
+                  <h3 class="item-title">
+                    {e.org}
+                    <span class:list={["item-tag", e.active ? "tag-active" : "tag-outline"]}>{e.years}</span>
+                  </h3>
+                </div>
+                <div class="item-text">
+                  <p class="item-meta">{e.role}</p>
+                  <p>{e.text}</p>
                 </div>
               </div>
             </article>

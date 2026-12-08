@@ -30,13 +30,18 @@ const person = {
   alternateName: "al3rez",
   url: "https://al3rez.com",
   image: new URL("/me.jpg", Astro.site).toString(),
-  jobTitle: "Founding AI Engineer",
+  jobTitle: "Applied AI Engineer, Engineering Lead",
   worksFor: {
     "@type": "Organization",
     name: "Humano.ai",
     url: "https://humano.ai",
   },
-  sameAs: ["https://github.com/al3rez", "https://twitter.com/al3rez"],
+  address: { "@type": "PostalAddress", addressLocality: "Bangkok", addressCountry: "TH" },
+  sameAs: [
+    "https://github.com/al3rez",
+    "https://twitter.com/al3rez",
+    "https://www.linkedin.com/in/al3rez",
+  ],
 };
 
 const jsonLd =
