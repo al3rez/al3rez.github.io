@@ -1,74 +1,60 @@
 ---
-import type { CollectionEntry } from "astro:content";
-
-interface Props {
-  posts: CollectionEntry<"posts">[];
-}
-const { posts } = Astro.props;
-const year = new Date().getUTCFullYear();
-const thisYear = posts.filter((p) => p.data.date?.getUTCFullYear() === year).length;
-const total = posts.length;
-const r = 34;
-const circ = 2 * Math.PI * r;
-const links = [
-  { label: "RSS", href: "/rss", icon: "rss" },
-  { label: "GitHub", href: "https://github.com/al3rez", icon: "/icons/github.com.png" },
-  { label: "X", href: "https://twitter.com/al3rez", icon: "/icons/x.com.png" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/al3rez", icon: "/icons/linkedin.com.png" },
-  { label: "Atom", href: "/atom.xml", icon: "rss" },
-  { label: "Email", href: "#", icon: "mail", email: true },
+// "Elsewhere" card, built on Dia's connect-apps upsell. Each chip opens one of
+// Alireza's channels; the ring counts the ones this visitor has opened
+// (remembered in their browser only) and fills yellow when all are followed.
+const apps = [
+  { id: "rss", label: "RSS", href: "/rss", icon: "/icons/rss.svg" },
+  { id: "github", label: "GitHub", href: "https://github.com/al3rez", icon: "/icons/github.com.png", invertDark: true },
+  { id: "x", label: "X", href: "https://twitter.com/al3rez", icon: "/icons/x.com.png", invertDark: true },
+  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/al3rez", icon: "/icons/linkedin.com.png" },
+  { id: "email", label: "Email", href: "#", icon: "/icons/mail.svg", email: true },
 ];
+const r = 52;
+const circ = +(2 * Math.PI * r).toFixed(3);
 ---
 
-<section class="brief-section tools-upsell-section" aria-labelledby="elsewhereTitle" id="elsewhere">
+<section class="brief-section tools-upsell-section" aria-labelledby="toolsUpsellTitle" id="elsewhere">
   <div class="tools-upsell-card">
-    <button type="button" class="tools-upsell-dismiss" aria-label="Dismiss">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+    <button type="button" class="tools-upsell-dismiss" id="toolsDismiss" aria-label="Dismiss">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
     </button>
-    <div class="tools-upsell-left">
-      <h2 class="tools-upsell-title" id="elsewhereTitle">Read the next one before it lands here</h2>
-      <div class="tools-upsell-ring" role="img" aria-label={`${thisYear} of ${total} posts written in ${year}`}>
-        <svg viewBox="0 0 80 80" aria-hidden="true">
-          <circle cx="40" cy="40" r={r} class="ring-track" />
-          <circle
-            cx="40"
-            cy="40"
-            r={r}
-            class="ring-fill"
-            stroke-dasharray={`${(circ * thisYear) / Math.max(total, 1)} ${circ}`}
-            transform="rotate(-90 40 40)"
-          />
-        </svg>
-        <span class="ring-count"><span class="ring-num">{thisYear}</span><span class="ring-total">/{total}</span></span>
-        <span class="ring-label">IN {year}</span>
-      </div>
+    <div class="tools-upsell-ring" id="toolsRing">
+      <svg class="tools-upsell-ring-progress" viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="tools-upsell-ring-track" cx="60" cy="60" r={r}></circle>
+        <circle class="tools-upsell-ring-value" id="toolsRingValue" cx="60" cy="60" r={r} style={`stroke-dasharray: ${circ}; stroke-dashoffset: ${circ};`}></circle>
+      </svg>
+      <span class="tools-upsell-ring-stat">
+        <span class="tools-upsell-ring-frac">
+          <span class="tools-upsell-ring-num" id="toolsCount">0</span>
+          <span class="tools-upsell-ring-denom" id="toolsTotal">/{apps.length}</span>
+        </span>
+        <span class="tools-upsell-ring-unit">Places</span>
+      </span>
+      <svg class="tools-upsell-ring-check" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
     </div>
-    <div class="tools-upsell-right">
-      <p class="tools-upsell-head">The more places you follow, the less you miss.</p>
-      <p class="tools-upsell-desc">New posts go to RSS first. Code lands on GitHub, and shorter notes go to X and LinkedIn.</p>
-      <div class="tools-upsell-pills">
+    <h2 class="section-title tools-upsell-title" id="toolsUpsellTitle">Read the next post <em>before it lands</em> here</h2>
+    <div class="tools-upsell-body">
+      <p class="tools-upsell-headline">The more places you follow, the less you miss.</p>
+      <p class="tools-upsell-desc" id="toolsDesc">New posts go to RSS first. Code lands on GitHub, and shorter notes go to X and LinkedIn.</p>
+      <div class="tools-upsell-apps" id="toolsApps">
         {
-          links.map((l) => (
+          apps.map((a) => (
             <a
-              class:list={["tools-pill", l.email && "email-link"]}
-              href={l.href}
-              target={l.href.startsWith("http") ? "_blank" : undefined}
+              class="tools-upsell__app-chip"
+              data-app={a.id}
+              href={a.href}
+              target={a.href.startsWith("http") ? "_blank" : undefined}
               rel="me noopener"
-              data-name={l.email ? "al3" : undefined}
-              data-suffix={l.email ? "rez" : undefined}
-              data-host={l.email ? "gmail" : undefined}
-              data-tld={l.email ? "com" : undefined}
+              data-email={a.email ? "al3rez|gmail.com" : undefined}
             >
-              {l.icon === "rss" ? (
-                <svg class="tools-pill-icon" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3.5" fill="#F26522" /><circle cx="4.6" cy="11.4" r="1.4" fill="#fff" /><path d="M3.4 7.3a5.3 5.3 0 0 1 5.3 5.3M3.4 3.9a8.7 8.7 0 0 1 8.7 8.7" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" /></svg>
-              ) : l.icon === "mail" ? (
-                <svg class="tools-pill-icon" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3.5" fill="#3478F6" /><path d="M3.5 5.2h9v5.6h-9z" fill="none" stroke="#fff" stroke-width="1.2" /><path d="m3.7 5.4 4.3 3.3 4.3-3.3" fill="none" stroke="#fff" stroke-width="1.2" /></svg>
-              ) : (
-                <img class="tools-pill-icon" src={l.icon} alt="" width="16" height="16" />
-              )}
-              <span>{l.label}</span>
-              <span class="tools-pill-add" aria-hidden="true">
-                <svg viewBox="0 0 14 14"><path d="M7 4v6M4 7h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+              <img class="tools-upsell__app-icon-light" src={a.icon} alt="" />
+              <img class:list={["tools-upsell__app-icon-dark", a.invertDark && "is-inverted"]} src={a.icon} alt="" />
+              <span>{a.label}</span>
+              <span class="tools-upsell__app-add">
+                <img class="tools-upsell__app-add-plus" src="/icons/plus-filled.svg" alt="" aria-hidden="true" />
+                <img class="tools-upsell__app-add-check" src="/icons/check-outlined.svg" alt="" aria-hidden="true" />
               </span>
             </a>
           ))
@@ -78,21 +64,49 @@ const links = [
   </div>
 </section>
 
-<script is:inline>
+<script is:inline define:vars={{ circ }}>
   (() => {
     const section = document.getElementById("elsewhere");
-    try {
-      if (localStorage.getItem("elsewhere-dismissed") === "1") section.hidden = true;
-    } catch {}
-    section.querySelector(".tools-upsell-dismiss").addEventListener("click", () => {
-      section.hidden = true;
-      try { localStorage.setItem("elsewhere-dismissed", "1"); } catch {}
-    });
-    for (const link of section.querySelectorAll("a.email-link")) {
-      link.addEventListener("click", (e) => {
-        e.preventDefault();
-        location.href = `mailto:${link.dataset.name}${link.dataset.suffix}@${link.dataset.host}.${link.dataset.tld}`;
+    const chips = [...section.querySelectorAll(".tools-upsell__app-chip")];
+    const store = {
+      get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+      set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+    };
+    if (store.get("elsewhere-dismissed") === "1") section.hidden = true;
+
+    let followed = new Set();
+    try { followed = new Set(JSON.parse(store.get("elsewhere-followed") || "[]")); } catch {}
+
+    const desc = document.getElementById("toolsDesc");
+    const initialDesc = desc.textContent;
+    const render = () => {
+      const n = chips.filter((c) => followed.has(c.dataset.app)).length;
+      for (const c of chips) c.classList.toggle("is-added", followed.has(c.dataset.app));
+      document.getElementById("toolsCount").textContent = n;
+      document.getElementById("toolsRingValue").style.strokeDashoffset = String(circ * (1 - n / chips.length));
+      document.getElementById("toolsRing").classList.toggle("is-complete", n === chips.length);
+      desc.textContent =
+        n === 0 ? initialDesc
+        : n === chips.length ? "You follow every place I post. Thanks for reading."
+        : `You follow ${n} of ${chips.length}. One more and you won't miss a post.`;
+    };
+
+    for (const chip of chips) {
+      chip.addEventListener("click", (e) => {
+        if (chip.dataset.email) {
+          e.preventDefault();
+          const [user, host] = chip.dataset.email.split("|");
+          location.href = `mailto:${user}@${host}`;
+        }
+        followed.add(chip.dataset.app);
+        store.set("elsewhere-followed", JSON.stringify([...followed]));
+        render();
       });
     }
+    document.getElementById("toolsDismiss").addEventListener("click", () => {
+      section.hidden = true;
+      store.set("elsewhere-dismissed", "1");
+    });
+    render();
   })();
 </script>
