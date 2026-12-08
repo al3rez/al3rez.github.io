@@ -1,0 +1,70 @@
+---
+import { getCollection } from "astro:content";
+const count = (await getCollection("posts")).filter((p) => !p.data.unlisted).length;
+const sources = [
+  { label: "GitHub", href: "https://github.com/al3rez", tilt: "-0.6deg", hover: "1.2deg" },
+  { label: "X", href: "https://twitter.com/al3rez", tilt: "0.8deg", hover: "-1deg" },
+  { label: "RSS", href: "/rss", tilt: "-1deg", hover: "0.9deg" },
+];
+---
+
+<footer class="brief-footer" aria-label="Page footer">
+  <div class="brief-footer__fade" aria-hidden="true"></div>
+  <div class="brief-footer__halftone" aria-hidden="true"></div>
+  <div class="brief-footer__inner">
+    <p class="brief-footer__credit">
+      <span class="brief-footer__muted">Written by</span>
+      <span class="brief-footer__brand">
+        <svg class="brief-footer__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 1.2 9.6 6.4 14.8 8 9.6 9.6 8 14.8 6.4 9.6 1.2 8 6.4 6.4Z" fill="currentColor" />
+        </svg>
+        <span>al3rez</span>
+      </span>
+      <span class="brief-footer__muted">across {count} posts. Find <em class="brief-footer__emph">more</em> on</span>
+      {
+        sources.map((s) => (
+          <a class="brief-footer__source" href={s.href} rel="me" style={`--tilt: ${s.tilt}; --hover-tilt: ${s.hover}`}>
+            {s.label}
+          </a>
+        ))
+      }
+      <span class="brief-footer__muted">or by</span>
+      <a
+        class="brief-footer__source email-link"
+        href="#"
+        data-name="al3"
+        data-suffix="rez"
+        data-host="gmail"
+        data-tld="com"
+        style="--tilt: 0.5deg; --hover-tilt: -1.4deg"
+      >email</a>
+    </p>
+    <p class="brief-footer__love">
+      <span>With love from</span>
+      <span class="brief-footer__circles" aria-label="Alireza Bashiri">
+        <span class="brief-footer__circle">A</span>
+        <span class="brief-footer__circle">B</span>
+      </span>
+    </p>
+  </div>
+</footer>
+
+<script is:inline>
+  (() => {
+    const footer = document.querySelector(".brief-footer");
+    if (!("IntersectionObserver" in window)) return footer.classList.add("is-visible");
+    new IntersectionObserver((entries, obs) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        footer.classList.add("is-visible");
+        obs.disconnect();
+      }
+    }, { threshold: 0.15 }).observe(footer);
+    for (const link of document.querySelectorAll("a.email-link[data-name]:not([data-ready])")) {
+      link.dataset.ready = "true";
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        location.href = `mailto:${link.dataset.name}${link.dataset.suffix}@${link.dataset.host}.${link.dataset.tld}`;
+      });
+    }
+  })();
+</script>

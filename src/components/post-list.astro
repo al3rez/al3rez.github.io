@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from "astro:content";
+import getPostDate from "../lib/get-post-date";
+
+interface Props {
+  posts: CollectionEntry<"posts">[];
+}
+const { posts } = Astro.props;
+const latestYear = posts[0] ? getPostDate(posts[0]).getUTCFullYear() : 0;
+---
+
+{
+  posts.map((post, i) => {
+    const d = getPostDate(post);
+    const iso = d.toISOString().slice(0, 10);
+    const year = d.getUTCFullYear();
+    return (
+      <article class="item">
+        <span class="item-num">{String(i + 1).padStart(2, "0")}</span>
+        <div class="item-body">
+          <div class="item-head">
+            <h3 class="item-title">
+              <a href={`/${post.slug}`}>{post.data.title}</a>
+              <span class:list={["item-tag", year === latestYear ? "tag-active" : "tag-outline"]}>{year}</span>
+            </h3>
+          </div>
+          <div class="item-text">
+            {post.data.description && <p>{post.data.description}</p>}
+            <p class="item-meta"><time datetime={iso}>{iso}</time></p>
+          </div>
+        </div>
+      </article>
+    );
+  })
+}

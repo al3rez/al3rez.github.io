@@ -1,8 +1,9 @@
 ---
 import { getCollection } from "astro:content";
-import AsciiLogo from "../components/ascii-logo.astro";
-import EmailLink from "../components/email-link.astro";
 import Layout from "../components/layout.astro";
+import BriefHero from "../components/brief-hero.astro";
+import BriefFooter from "../components/brief-footer.astro";
+import PostList from "../components/post-list.astro";
 import getPostDate from "../lib/get-post-date";
 
 const posts = (await getCollection("posts"))
@@ -10,35 +11,19 @@ const posts = (await getCollection("posts"))
   .sort((a, b) => getPostDate(b).getTime() - getPostDate(a).getTime());
 ---
 
-<Layout
-  title="Blog — al3rez"
-  description="Posts on software, systems, and the craft of building things."
->
-  <main>
-    <AsciiLogo />
-    <nav aria-label="Posts">
-      {
-        posts.map((post) => {
-          const postDate = getPostDate(post);
-          const iso = postDate.toISOString().slice(0, 10);
-
-          return (
-            <p>
-              <a class="datelink" href={`/${post.slug}`}>
-                <time datetime={iso}>{iso}</time>
-              </a>{" "}
-              {post.data.title}
-            </p>
-          );
-        })
-      }
-    </nav>
+<Layout title="Blog — al3rez" description="Posts on software, systems, and the craft of building things.">
+  <BriefHero
+    title="Archive"
+    painting={3}
+    edgeLeft={`${posts.length} POSTS`}
+    edgeRight="AL3REZ.COM"
+    blurb="Everything I've written, newest first. Mostly tools I built because the existing ones annoyed me."
+  />
+  <main class="content">
+    <section class="brief-section">
+      <h2 class="section-title">All posts</h2>
+      <div class="section-body"><PostList posts={posts} /></div>
+    </section>
   </main>
-  <hr />
-  <footer class="site-footer" aria-label="Site footer">
-    <a href="/">Index</a>
-    <a href="https://github.com/al3rez" rel="me">github.com/al3rez</a>
-    <a href="https://twitter.com/al3rez" rel="me">twitter.com/al3rez</a>
-    <EmailLink />
-  </footer>
+  <BriefFooter />
 </Layout>

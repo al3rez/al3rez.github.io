@@ -1,51 +1,95 @@
 ---
 import { getCollection } from "astro:content";
-import EmailLink from "../components/email-link.astro";
 import Layout from "../components/layout.astro";
+import BriefHero from "../components/brief-hero.astro";
+import BriefFooter from "../components/brief-footer.astro";
+import PushStar from "../components/push-star.astro";
+import PostList from "../components/post-list.astro";
 import getPostDate from "../lib/get-post-date";
 
 const posts = (await getCollection("posts"))
   .filter((post) => !post.data.unlisted)
   .sort((a, b) => getPostDate(b).getTime() - getPostDate(a).getTime());
+const [latest] = posts;
+
+const building = [
+  { href: "https://humano.ai", label: "Founding AI engineer at humano.ai", source: "humano.ai", text: "RAG, AI avatar generation, low latency realtime systems, and agentic workflows. Most of my days go here." },
+  { href: "https://livetwin.ai", label: "Ship livetwin.ai", source: "livetwin.ai", text: "One of the AI products we're building at Humano: a realtime twin you can actually talk to." },
+  { href: "https://admix.software", label: "Keep admix.software moving", source: "admix.software", text: "Something I founded and still build on the side, web app and native iOS." },
+  { href: "https://astromvp.com", label: "Help founders ship with astromvp.com", source: "astromvp.com", text: "A studio for getting AI products from idea to launch, fast." },
+  { href: "https://adworthy.ai", label: "Tune adworthy.ai", source: "adworthy.ai", text: "Another one I founded, alongside a few other projects that live on my GitHub." },
+];
 ---
 
 <Layout
   title="Alireza Bashiri, founding AI engineer at Humano.ai"
   description="Alireza Bashiri is a founding AI engineer at Humano.ai, working on RAG, AI avatar generation, low latency realtime systems, and agentic workflows."
 >
-  <main>
-    <img src="/bird.png" alt="al3rez" class="hero-bird" width="220" height="154" />
+  <BriefHero
+    liveNoun="Log"
+    blurb="I'm Alireza Bashiri, a founding AI engineer at <a href='https://humano.ai'>humano.ai</a>. I write here about the tools I build for myself and the systems I build for work."
+  />
 
-    <p>
-      I'm Alireza Bashiri. I'm currently a founding AI engineer at <a href="https://humano.ai">humano.ai</a>, where I work on RAG, AI avatar generation, low latency realtime systems, and agentic workflows. We're building <a href="https://livetwin.ai">livetwin.ai</a> and a bunch of other AI products.
-    </p>
+  <main class="content">
+    {
+      latest && (
+        <section class="brief-section brief-section--boxed push-section">
+          <h2 class="section-title push-title">Start with the latest</h2>
+          <div class="section-body">
+            <div class="push-shell">
+              <div class="push-body">
+                <h3 class="push-topic">{latest.data.title}</h3>
+                {latest.data.description && <p class="push-text">{latest.data.description}</p>}
+              </div>
+              <a class="push-badge" href={`/${latest.slug}`} aria-label={`Read ${latest.data.title}`}>
+                <div class="push-star">
+                  <PushStar />
+                  <span class="push-star-text">Read<br />it <span class="star-arrow">→</span></span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+      )
+    }
 
-    <p>
-      I also founded <a href="https://admix.software">admix.software</a>, <a href="https://astromvp.com">astromvp.com</a>, <a href="https://adworthy.ai">adworthy.ai</a>, and a few other projects.
-    </p>
+    <section class="brief-section brief-section--inline">
+      <h2 class="section-title">What I'm working on</h2>
+      <div class="section-body">
+        {
+          building.map((b) => (
+            <article class="todo-item">
+              <div class="todo-item-surface">
+                <label class="todo-checkbox">
+                  <input type="checkbox" aria-label={b.label} />
+                  <span class="todo-check" />
+                </label>
+                <div class="todo-content">
+                  <div class="todo-head">
+                    <h3 class="todo-label">
+                      <a href={b.href} target="_blank" rel="noopener">{b.label}</a>
+                      <a class="source-icon" href={b.href} target="_blank" rel="noopener" aria-label={`Open ${b.source}`}>
+                        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                        <span class="source-tip">Open {b.source}</span>
+                      </a>
+                    </h3>
+                  </div>
+                  <p class="todo-context">{b.text}</p>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
 
-    <nav aria-label="Posts">
-      {
-        posts.map((post) => {
-          const postDate = getPostDate(post);
-          const iso = postDate.toISOString().slice(0, 10);
-
-          return (
-            <p>
-              <a class="datelink" href={`/${post.slug}`}>
-                <time datetime={iso}>{iso}</time>
-              </a>{" "}
-              {post.data.title}
-            </p>
-          );
-        })
-      }
-    </nav>
+    <section class="brief-section">
+      <h2 class="section-title">All posts</h2>
+      <div class="section-body">
+        <PostList posts={posts} />
+      </div>
+    </section>
   </main>
-  <hr />
-  <footer class="site-footer" aria-label="Site footer">
-    <a href="https://github.com/al3rez" rel="me">github.com/al3rez</a>
-    <a href="https://twitter.com/al3rez" rel="me">twitter.com/al3rez</a>
-    <EmailLink />
-  </footer>
+
+  <BriefFooter />
 </Layout>

@@ -1,0 +1,97 @@
+---
+import { paintings, weekdays, formatEdgeDate } from "../lib/paintings";
+
+interface Props {
+  /** "the" line above the title; pass the noun for the live "The {Weekday} X" form. */
+  kicker?: string;
+  title?: string;
+  /** Live mode: title becomes "{Weekday} {liveNoun}", date/time come from the visitor's clock. */
+  liveNoun?: string;
+  edgeLeft?: string;
+  edgeRight?: string;
+  blurb?: string;
+  /** Fixed painting index; omit to pick by weekday. */
+  painting?: number;
+  compact?: boolean;
+}
+
+const now = new Date();
+const {
+  kicker = "The",
+  liveNoun,
+  title = `${weekdays[now.getUTCDay()]} ${liveNoun ?? "Log"}`,
+  edgeLeft = formatEdgeDate(now),
+  edgeRight = "",
+  blurb,
+  painting,
+  compact = false,
+} = Astro.props;
+const live = Boolean(liveNoun);
+const p = paintings[painting ?? now.getUTCDay()];
+---
+
+<div class="greeting">
+  <a href="/" aria-label="al3rez home">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M8 1.2 9.6 6.4 14.8 8 9.6 9.6 8 14.8 6.4 9.6 1.2 8 6.4 6.4Z" fill="currentColor" />
+    </svg>
+  </a>
+</div>
+
+<header class:list={["hero", compact && "hero--compact"]} data-live={live ? "" : undefined} data-noun={liveNoun} data-fixed-painting={painting !== undefined ? "" : undefined}>
+  <div class="hero-edge hero-date" id="heroDate">{edgeLeft}</div>
+  <div class="hero-edge hero-time" id="heroTime">{edgeRight}</div>
+
+  <div class="painting-frame" id="paintingFrame">
+    <img class="painting-img" id="paintingImg" alt="" src={p.src} decoding="async" />
+    <div class="painting-overlay">
+      <span class="hero-the">{kicker}</span>
+      <h1 class="hero-day" id="heroDay">{title}</h1>
+    </div>
+  </div>
+
+  <div class="hero-sub">
+    {blurb && <p class="brief-blurb" id="briefBlurb" set:html={blurb} />}
+    <p class="painting-caption" id="paintingCaption">{p.caption}</p>
+  </div>
+</header>
+
+<script is:inline define:vars={{ paintings, weekdays }}>
+  (() => {
+    const hero = document.currentScript?.previousElementSibling ?? document.querySelector(".hero");
+    const img = document.getElementById("paintingImg");
+    // Fade in only while the image is still loading; a cached image shows at once.
+    const reveal = () => img.classList.remove("pending");
+    const watch = () => {
+      if (img.complete) return;
+      img.classList.add("pending");
+      img.addEventListener("load", reveal, { once: true });
+      img.addEventListener("error", reveal, { once: true });
+      setTimeout(reveal, 2500);
+    };
+    watch();
+    document.getElementById("paintingCaption").classList.add("visible");
+
+    const now = new Date();
+    if (!hero.hasAttribute("data-fixed-painting")) {
+      const p = paintings[now.getDay()];
+      if (!img.src.endsWith(p.src)) {
+        img.src = p.src;
+        watch();
+        document.getElementById("paintingCaption").textContent = p.caption;
+      }
+    }
+    if (!hero.hasAttribute("data-live")) return;
+
+    const months = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+    document.getElementById("heroDay").textContent = `${weekdays[now.getDay()]} ${hero.dataset.noun}`;
+    document.getElementById("heroDate").textContent =
+      `${String(now.getDate()).padStart(2, "0")} ${months[now.getMonth()]} ${now.getFullYear()}`;
+    const tick = () => {
+      document.getElementById("heroTime").textContent = new Date()
+        .toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    };
+    tick();
+    setInterval(tick, 15000);
+  })();
+</script>
