@@ -2,10 +2,9 @@
 import { getCollection } from "astro:content";
 const count = (await getCollection("posts")).filter((p) => !p.data.unlisted).length;
 const sources = [
-  { label: "GitHub", href: "https://github.com/al3rez", tilt: "-0.6deg", hover: "1.2deg" },
-  { label: "X", href: "https://twitter.com/al3rez", tilt: "0.8deg", hover: "-1deg" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/al3rez", tilt: "-0.3deg", hover: "1.1deg" },
-  { label: "RSS", href: "/rss", tilt: "-1deg", hover: "0.9deg" },
+  { label: "GitHub", href: "https://github.com/al3rez", icon: "/icons/github.com.png", tilt: "-6deg", hover: "4deg" },
+  { label: "X", href: "https://twitter.com/al3rez", icon: "/icons/x.com.png", tilt: "5deg", hover: "-4deg" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/al3rez", icon: "/icons/linkedin.com.png", tilt: "-3deg", hover: "6deg" },
 ];
 ---
 
@@ -14,37 +13,32 @@ const sources = [
   <div class="brief-footer__halftone" aria-hidden="true"></div>
   <div class="brief-footer__inner">
     <p class="brief-footer__credit">
-      <span class="brief-footer__muted">Written by</span>
+      <span class="brief-footer__muted">Made for you by</span>
       <span class="brief-footer__brand">
-        <svg class="brief-footer__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M8 1.2 9.6 6.4 14.8 8 9.6 9.6 8 14.8 6.4 9.6 1.2 8 6.4 6.4Z" fill="currentColor" />
+        <svg class="brief-footer__icon brief-footer__icon--dia" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 .8 9.75 6.25 15.2 8 9.75 9.75 8 15.2 6.25 9.75.8 8 6.25 6.25Z" fill="currentColor" />
         </svg>
         <span>al3rez</span>
       </span>
-      <span class="brief-footer__muted">in {count} posts. There's <em class="brief-footer__emph">more</em> on</span>
+      <span class="brief-footer__muted">from {count} posts, 12 years of work,</span>
       {
-        sources.map((s) => (
-          <a class="brief-footer__source" href={s.href} rel="me" style={`--tilt: ${s.tilt}; --hover-tilt: ${s.hover}`}>
-            {s.label}
+        sources.map((s, i) => (
+          <a class="brief-footer__source source-ref" href={s.href} rel="me" target="_blank">
+            <span class="source-icon" style={`--tilt: ${s.tilt}; --hover-tilt: ${s.hover}`}>
+              <img src={s.icon} alt="" width="21" height="21" />
+            </span>
+            {s.label}{i < sources.length - 1 ? "," : ""}
           </a>
         ))
       }
-      <span class="brief-footer__muted">or by</span>
-      <a
-        class="brief-footer__source email-link"
-        href="#"
-        data-name="al3"
-        data-suffix="rez"
-        data-host="gmail"
-        data-tld="com"
-        style="--tilt: 0.5deg; --hover-tilt: -1.4deg"
-      >email</a>
+      <span class="brief-footer__muted">and the web.</span>
     </p>
     <p class="brief-footer__love">
       <span>With love from</span>
-      <span class="brief-footer__circles" aria-label="Alireza Bashiri">
-        <span class="brief-footer__circle">A</span>
+      <span class="brief-footer__circles" aria-label="Bangkok">
         <span class="brief-footer__circle">B</span>
+        <span class="brief-footer__circle">K</span>
+        <span class="brief-footer__circle">K</span>
       </span>
     </p>
   </div>
@@ -53,19 +47,13 @@ const sources = [
 <script is:inline>
   (() => {
     const footer = document.querySelector(".brief-footer");
-    if (!("IntersectionObserver" in window)) return footer.classList.add("is-visible");
+    const show = () => footer.classList.add("is-visible");
+    if (!("IntersectionObserver" in window)) return show();
     new IntersectionObserver((entries, obs) => {
       if (entries.some((e) => e.isIntersecting)) {
-        footer.classList.add("is-visible");
+        show();
         obs.disconnect();
       }
-    }, { threshold: 0.15 }).observe(footer);
-    for (const link of document.querySelectorAll("a.email-link[data-name]:not([data-ready])")) {
-      link.dataset.ready = "true";
-      link.addEventListener("click", (e) => {
-        e.preventDefault();
-        location.href = `mailto:${link.dataset.name}${link.dataset.suffix}@${link.dataset.host}.${link.dataset.tld}`;
-      });
-    }
+    }, { threshold: 0.1 }).observe(footer);
   })();
 </script>

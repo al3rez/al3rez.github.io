@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import Layout from "../components/layout.astro";
 import BriefHero from "../components/brief-hero.astro";
 import BriefFooter from "../components/brief-footer.astro";
-import PushStar from "../components/push-star.astro";
+import ElsewhereCard from "../components/elsewhere-card.astro";
 import PostList from "../components/post-list.astro";
 import getPostDate from "../lib/get-post-date";
 
@@ -13,12 +13,12 @@ const posts = (await getCollection("posts"))
 const [latest] = posts;
 
 const building = [
-  { href: "https://humano.ai", label: "Lead engineering at Humano", source: "humano.ai", text: "I'm the product owner and tech lead on client projects. I manage two QA engineers and two forward deployed engineers, and I run hiring." },
-  { href: "https://bumi.com.my", label: "Run Bumi's lending platform", source: "bumi.com.my", text: "I built the loan origination, verification and KYC platform for a Malaysian consumer lender. It has been live since July 2026. An LLM reads payslips and bank statements, and a deterministic score sends doubtful ones to a person. Nothing gets rejected automatically." },
-  { href: "https://humano.ai", label: "Ship the Equisoft RFP platform", source: "humano.ai", text: "It drafts RFP answers from 1,200+ approved Q&As. Exact matches skip the LLM. A Claude verifier flags claims the sources don't support. It runs on Azure in Canada because the banks need their data kept there." },
-  { href: "https://humano.ai", label: "Build Wildchild AI OS", source: "humano.ai", text: "This is Humano's multi-tenant agent platform, running on GKE. I led the move from Python to C# and ASP.NET Core, which deleted 37K+ lines of Python." },
-  { href: "https://livetwin.ai", label: "Grow livetwin.ai", source: "livetwin.ai", text: "LiveTwin makes AI video digital twins. I built its middleware, including a tool-calling agent and a 25-tool MCP server." },
-  { href: "https://admix.software", label: "Keep admix.software moving", source: "admix.software", text: "I bootstrapped it to 500+ users in its first year. It started as a Chrome extension and is now a web app with 300+ models." },
+  { href: "https://humano.ai", label: "Lead engineering at Humano", icon: "/icons/humano.ai.png", source: "humano.ai", text: "I'm the product owner and tech lead on client projects. I manage two QA engineers and two forward deployed engineers, and I run hiring." },
+  { href: "https://bumi.com.my", label: "Run Bumi's lending platform", icon: "/icons/bumi.com.my.png", source: "bumi.com.my", text: "I built the loan origination, verification and KYC platform for a Malaysian consumer lender. It has been live since July 2026. An LLM reads payslips and bank statements, and a deterministic score sends doubtful ones to a person. Nothing gets rejected automatically." },
+  { href: "https://www.equisoft.com", label: "Ship the Equisoft RFP platform", icon: "/icons/equisoft.com.png", source: "equisoft.com", text: "It drafts RFP answers from 1,200+ approved Q&As. Exact matches skip the LLM. A Claude verifier flags claims the sources don't support. It runs on Azure in Canada because the banks need their data kept there." },
+  { href: "https://humano.ai", label: "Build Wildchild AI OS", icon: "/icons/humano.ai.png", source: "humano.ai", text: "This is Humano's multi-tenant agent platform, running on GKE. I led the move from Python to C# and ASP.NET Core, which deleted 37K+ lines of Python." },
+  { href: "https://livetwin.ai", label: "Grow livetwin.ai", icon: "/icons/livetwin.ai.png", source: "livetwin.ai", text: "LiveTwin makes AI video digital twins. I built its middleware, including a tool-calling agent and a 25-tool MCP server." },
+  { href: "https://admix.software", label: "Keep admix.software moving", icon: "/icons/admix.software.png", source: "admix.software", text: "I bootstrapped it to 500+ users in its first year. It started as a Chrome extension and is now a web app with 300+ models." },
 ];
 
 const experience = [
@@ -38,27 +38,24 @@ const experience = [
 >
   <BriefHero
     liveNoun="Log"
-    blurb="I'm Alireza Bashiri, an applied AI engineer and engineering lead at <a href='https://humano.ai'>Humano</a>, in Bangkok. I build Claude systems for lending and insurance that keep working after I hand them over. I've been writing software for 12 years and I still write the production code."
+    blurb="I'm Alireza Bashiri, an applied AI engineer and engineering lead at Humano, in Bangkok. I build Claude systems for lending and insurance that keep working after I hand them over."
   />
 
-  <main class="content">
+  <main class="content" id="briefContent">
     {
       latest && (
         <section class="brief-section brief-section--boxed push-section">
           <h2 class="section-title push-title">Start with the latest</h2>
           <div class="section-body">
-            <div class="push-shell">
-              <div class="push-body">
-                <h3 class="push-topic">{latest.data.title}</h3>
-                {latest.data.description && <p class="push-text">{latest.data.description}</p>}
-              </div>
-              <a class="push-badge" href={`/${latest.slug}`} aria-label={`Read ${latest.data.title}`}>
-                <div class="push-star">
-                  <PushStar />
-                  <span class="push-star-text">Read<br />it <span class="star-arrow">→</span></span>
-                </div>
-              </a>
+            <div class="push-body">
+              <h3 class="push-topic">{latest.data.title}</h3>
+              {latest.data.description && <p class="push-text">{latest.data.description}</p>}
             </div>
+            <a class="push-badge" href={`/${latest.slug}`} aria-label={`Read ${latest.data.title}`}>
+              <div class="push-star">
+                <span class="push-star-text">Read<br />it <span class="star-arrow">→</span></span>
+              </div>
+            </a>
           </div>
         </section>
       )
@@ -78,11 +75,12 @@ const experience = [
                 <div class="todo-content">
                   <div class="todo-head">
                     <h3 class="todo-label">
-                      <a href={b.href} target="_blank" rel="noopener">{b.label}</a>
-                      <a class="source-icon" href={b.href} target="_blank" rel="noopener" aria-label={`Open ${b.source}`}>
-                        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                      <a href={b.href} target="_blank" rel="noopener">{b.label}</a>{" "}
+                      <a class="source-icon" href={b.href} target="_blank" rel="noopener" style="--tilt: 0deg; --hover-tilt: 8deg">
+                        <img src={b.icon} alt="" width="24" height="24" />
                         <span class="source-tip">Open {b.source}</span>
                       </a>
+                      <img class="avatar-img" alt="" loading="lazy" src="/me.jpg" />
                     </h3>
                   </div>
                   <p class="todo-context">{b.text}</p>
@@ -105,13 +103,13 @@ const experience = [
                 <div class="item-head">
                   <h3 class="item-title">
                     {e.org}
-                    <span class:list={["item-tag", e.active ? "tag-active" : "tag-outline"]}>{e.years}</span>
+                    <span class="item-tag">{e.years}</span>
                   </h3>
                 </div>
                 <div class="item-text">
-                  <p class="item-meta">{e.role}</p>
                   <p>{e.text}</p>
                 </div>
+                <div class="item-source">{e.role}</div>
               </div>
             </article>
           ))
@@ -125,7 +123,16 @@ const experience = [
         <PostList posts={posts} />
       </div>
     </section>
+
+    <ElsewhereCard posts={posts} />
   </main>
 
   <BriefFooter />
 </Layout>
+
+<script is:inline>
+  for (const item of document.querySelectorAll(".todo-item")) {
+    item.addEventListener("mouseenter", () => item.classList.add("is-active"));
+    item.addEventListener("mouseleave", () => item.classList.remove("is-active"));
+  }
+</script>

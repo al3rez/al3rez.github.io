@@ -8,7 +8,7 @@ import Layout from "./layout.astro";
 import BriefHero from "./brief-hero.astro";
 import BriefFooter from "./brief-footer.astro";
 import PostList from "./post-list.astro";
-import { formatEdgeDate, paintings, readingTime } from "../lib/paintings";
+import { formatEdgeDate, paintings, readingMinutes } from "../lib/paintings";
 
 const { post } = Astro.props;
 const { Content } = await post.render();
@@ -19,12 +19,12 @@ const pageTitle = `${post.data.title} — al3rez`;
 const hash = [...post.slug].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 const painting = hash % paintings.length;
 
-const others = post.data.unlisted
-  ? []
-  : (await getCollection("posts"))
-      .filter((p) => !p.data.unlisted && p.slug !== post.slug && p.data.date)
-      .sort((a, b) => b.data.date!.getTime() - a.data.date!.getTime())
-      .slice(0, 3);
+const all = (await getCollection("posts"))
+  .filter((p) => !p.data.unlisted && p.data.date)
+  .sort((a, b) => b.data.date!.getTime() - a.data.date!.getTime());
+const number = all.findIndex((p) => p.slug === post.slug);
+const others = post.data.unlisted ? [] : all.filter((p) => p.slug !== post.slug).slice(0, 3);
+const minutes = readingMinutes(post.body);
 ---
 
 <Layout
@@ -36,19 +36,24 @@ const others = post.data.unlisted
   image={post.data.image}
 >
   <BriefHero
-    kicker={post.data.date ? "From the log" : "The"}
+    kicker="From the log"
     title={post.data.title}
     painting={painting}
     edgeLeft={post.data.date ? formatEdgeDate(post.data.date) : "AL3REZ.COM"}
-    edgeRight={readingTime(post.body)}
+    edgeRight={number >= 0 ? `No. ${String(all.length - number).padStart(2, "0")}` : ""}
     blurb={post.data.description}
-    compact
+    long
   />
 
-  <main class="content">
-    <article class="brief-section post-content">
-      <Content />
-    </article>
+  <main class="content" id="briefContent">
+    <section class="brief-section brief-section--inline post-section">
+      <h2 class="section-title">{minutes} minute read</h2>
+      <div class="section-body">
+        <article class="post-content">
+          <Content />
+        </article>
+      </div>
+    </section>
 
     {
       others.length > 0 && (

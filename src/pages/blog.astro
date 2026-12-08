@@ -19,7 +19,7 @@ const posts = (await getCollection("posts"))
     edgeRight="AL3REZ.COM"
     blurb="These are all my posts, newest first. Most are about tools I built because the existing ones annoyed me."
   />
-  <main class="content">
+  <main class="content" id="briefContent">
     <section class="brief-section">
       <h2 class="section-title">All posts</h2>
       <div class="section-body"><PostList posts={posts} /></div>

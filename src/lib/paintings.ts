@@ -16,5 +16,4 @@ const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "
 export const formatEdgeDate = (d: Date) =>
   `${String(d.getUTCDate()).padStart(2, "0")} ${months[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 
-export const readingTime = (body: string) =>
-  `${Math.max(1, Math.round(body.split(/\s+/).length / 230))} MIN READ`;
+export const readingMinutes = (body: string) => Math.max(1, Math.round(body.split(/\s+/).length / 230));

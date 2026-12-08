@@ -9,7 +9,8 @@ interface Props {
   headline?: string;
 }
 
-import "../css/style.css";
+import "../css/brief.css";
+import "../css/site.css";
 
 const {
   title,
@@ -129,12 +130,8 @@ const jsonLd =
     />
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-    />
+    <link rel="preload" href="/fonts/Exposure-550.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Exposure-550-Italic.woff2" as="font" type="font/woff2" crossorigin />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
