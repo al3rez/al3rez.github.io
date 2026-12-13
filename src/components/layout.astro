@@ -11,6 +11,7 @@ interface Props {
 }
 
 import "../css/mh.css";
+import "../css/al3rez.css";
 import Shell from "./shell.astro";
 
 const {
@@ -136,7 +137,9 @@ const jsonLd =
     <link rel="preload" href="/fonts/mh/82f10de28ac653a6-s.p.16jqoopzq5m_9.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/mh/841cf768f2e531bc-s.p.10mmioanno57p.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/mh/07c7676b89ed2778-s.p.45535valc9rzk.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/mh/Nimbus-Sans-D-OT-Bold-Extended_32745.ttf" as="font" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Vazirmatn:wght@500&display=swap" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>

@@ -1,0 +1,29 @@
+/* al3rez: own accent and heading font on top of the base stylesheet */
+:root, :host {
+  --color-primary-400: #2dd4cf;
+  --color-primary-500: #14a8a3;
+  --color-primary-600: #0f8580;
+  --color-secondary-400: #2dd4cf;
+  --color-secondary-500: #14a8a3;
+}
+
+.nimbus {
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+}
+
+.name-fa {
+  font-family: Vazirmatn, ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95em;
+  margin-left: 0.6em;
+  color: var(--color-primary-600);
+}
+
+@media (prefers-color-scheme: dark) {
+  .name-fa { color: var(--color-primary-400); }
+}
