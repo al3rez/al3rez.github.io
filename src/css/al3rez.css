@@ -27,3 +27,14 @@
 @media (prefers-color-scheme: dark) {
   .name-fa { color: var(--color-primary-400); }
 }
+
+/* Inline company logo before a link */
+.prose a.co { white-space: nowrap; }
+.prose img.co-logo {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin: 0 0.3em 0 0;
+  border-radius: 3px;
+  vertical-align: -0.12em;
+}

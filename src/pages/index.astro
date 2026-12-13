@@ -1,46 +1,35 @@
 ---
 import Layout from "../components/layout.astro";
 import Prose from "../components/prose.astro";
-
-const ext = { target: "_blank", rel: "noopener noreferrer" };
+import Co from "../components/co.astro";
 ---
 
 <Layout
   title="Alireza Bashiri"
-  description="Alireza Bashiri is an applied AI engineer and engineering lead at Humano in Bangkok. He ships AI systems that a consumer lender and an insurance software company run every day."
+  description="Alireza Bashiri is a forward deployed engineer and engineering lead at Humano in Bangkok. He builds AI systems that companies run every day."
   active="about"
 >
   <div class="flex flex-1 items-start space-x-4">
     <div class="w-full md:w-9/12">
       <Prose>
         <p>
-          I'm an applied AI engineer living in Bangkok, Thailand. I'm currently the engineering lead and a
-          forward deployed engineer at <a {...ext} href="https://humano.ai">Humano</a>, where I own client
-          projects from scoping to sign-off.
+          I'm a forward deployed engineer and engineering lead living in Bangkok, Thailand. I'm currently at
+          <Co href="https://humano.ai" icon="humano.ai">Humano</Co>, an AI venture studio, where I lead engineering
+          and work on <Co href="https://wildchild.ai" icon="wildchild.ai">Wildchild AI</Co>.
+        </p>
+        <p>I build AI systems for companies and keep them running after launch.</p>
+        <p>
+          At Humano I've led engineering on most of the studio's products. That includes
+          <Co href="https://wildchild.ai" icon="wildchild.ai">Wildchild AI OS</Co>,
+          <Co href="https://bumi.com.my" icon="bumi.com.my">Bumi</Co>, a lending platform in Malaysia,
+          <Co href="https://www.equisoft.com" icon="equisoft.com">Equisoft</Co>'s AI platform for answering sales
+          questionnaires, our work with <Co href="https://lifesight.io" icon="lifesight.io">Lifesight</Co>, and
+          <Co href="https://trustroot.ai" icon="trustroot.ai">Trustroot</Co>. Day to day I work directly with
+          clients and own how their systems are built and run. I also guide the engineers and review what we
+          release.
         </p>
         <p>
-          I built the lending platform behind <a {...ext} href="https://bumi.com.my">Bumi</a>, a Malaysian
-          consumer lender. It has taken loan applications, checked identities and approved borrowers since July
-          2026. AI reads payslips and bank statements so underwriters don't have to, and anything doubtful goes to
-          a person. No borrower is turned down by a machine.
-        </p>
-        <p>
-          I also built the RFP platform at <a {...ext} href="https://www.equisoft.com">Equisoft</a>. Their team
-          answers RFPs from 1,200+ approved answers instead of a blank page, any claim the sources don't back up
-          is flagged before a client sees it, and the data stays in Canada because the banks buying from Equisoft
-          require it. I also lead the work on <a {...ext} href="https://livetwin.ai">LiveTwin</a> and on Wildchild,
-          Humano's platform for running AI agents for many clients at once.
-        </p>
-        <p>
-          I founded AstroMVP, which got 50+ funded startups a first product in front of users, usually within 14
-          days. Their founders raised $28M in total. I bootstrapped
-          <a {...ext} href="https://admix.software">Admix</a> to 500+ users in its first year, and built the
-          paywall for a product with 1 to 3 million daily users at Bounty Media.
-        </p>
-        <p>
-          I've been building software for businesses since 2013, first in Sydney and then in Bangkok, where I led
-          engineering teams at Rabbit Care, Senna Labs, Oozou and OKKAMI. I <a href="/blog">write</a> about the
-          things I build.
+          Outside client work, I build tools that let a small team ship and look after several products at once.
         </p>
       </Prose>
     </div>

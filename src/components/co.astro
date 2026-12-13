@@ -1,0 +1,10 @@
+---
+interface Props {
+  href: string;
+  icon: string;
+}
+
+const { href, icon } = Astro.props;
+---
+
+<a href={href} target="_blank" rel="noopener noreferrer" class="co"><img class="co-logo" src={`/icons/${icon}.png`} alt="" width="16" height="16" /><slot /></a>
