@@ -3,69 +3,31 @@ interface Props {
   post: CollectionEntry<"posts">;
 }
 
-import { getCollection, type CollectionEntry } from "astro:content";
+import type { CollectionEntry } from "astro:content";
 import Layout from "./layout.astro";
-import BriefHero from "./brief-hero.astro";
-import BriefFooter from "./brief-footer.astro";
-import PostList from "./post-list.astro";
-import { formatEdgeDate, paintings, readingMinutes } from "../lib/paintings";
+import Prose from "./prose.astro";
+import formatDate from "../lib/format-date";
 
 const { post } = Astro.props;
 const { Content } = await post.render();
-const publishedTime = post.data.date?.toISOString();
-const pageTitle = `${post.data.title} — al3rez`;
-
-// Stable painting per post so a link always looks the same.
-const hash = [...post.slug].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
-const painting = hash % paintings.length;
-
-const all = (await getCollection("posts"))
-  .filter((p) => !p.data.unlisted && p.data.date)
-  .sort((a, b) => b.data.date!.getTime() - a.data.date!.getTime());
-const number = all.findIndex((p) => p.slug === post.slug);
-const others = post.data.unlisted ? [] : all.filter((p) => p.slug !== post.slug).slice(0, 3);
-const minutes = readingMinutes(post.body);
+const date = post.data.date ? formatDate(post.data.date) : "";
 ---
 
 <Layout
-  title={pageTitle}
+  title={`${post.data.title} — Alireza Bashiri`}
   headline={post.data.title}
   description={post.data.description ?? undefined}
   type="article"
-  publishedTime={publishedTime}
+  publishedTime={post.data.date?.toISOString()}
   image={post.data.image}
+  active="writing"
 >
-  <BriefHero
-    kicker="From the log"
-    title={post.data.title}
-    painting={painting}
-    edgeLeft={post.data.date ? formatEdgeDate(post.data.date) : "AL3REZ.COM"}
-    edgeRight={number >= 0 ? `No. ${String(all.length - number).padStart(2, "0")}` : ""}
-    blurb={post.data.description}
-    long
-  />
-
-  <main class="content" id="briefContent">
-    <section class="brief-section brief-section--inline post-section">
-      <h2 class="section-title">{minutes} minute read</h2>
-      <div class="section-body">
-        <article class="post-content">
-          <Content />
-        </article>
-      </div>
-    </section>
-
-    {
-      others.length > 0 && (
-        <section class="brief-section">
-          <h2 class="section-title">Keep reading</h2>
-          <div class="section-body">
-            <PostList posts={others} />
-          </div>
-        </section>
-      )
-    }
-  </main>
-
-  <BriefFooter />
+  <div class="flex flex-1 items-start">
+    <div class="w-full md:w-9/12">
+      <h1 class="nimbus md:mb-11">{post.data.title}</h1>
+      {date && <div class="md:hidden text-sm mb-8 relative -top-px text-gray-400">{date}</div>}
+      <Prose><Content /></Prose>
+    </div>
+    {date && <div class="hidden md:flex md:shrink-0 w-3/12 text-sm relative -top-px text-gray-400 md:pl-4">{date}</div>}
+  </div>
 </Layout>

@@ -1,138 +1,48 @@
 ---
-import { getCollection } from "astro:content";
 import Layout from "../components/layout.astro";
-import BriefHero from "../components/brief-hero.astro";
-import BriefFooter from "../components/brief-footer.astro";
-import ElsewhereCard from "../components/elsewhere-card.astro";
-import PostList from "../components/post-list.astro";
-import getPostDate from "../lib/get-post-date";
+import Prose from "../components/prose.astro";
 
-const posts = (await getCollection("posts"))
-  .filter((post) => !post.data.unlisted)
-  .sort((a, b) => getPostDate(b).getTime() - getPostDate(a).getTime());
-const [latest] = posts;
-
-const building = [
-  { href: "https://humano.ai", label: "Lead engineering at Humano", icon: "/icons/humano.ai.png", source: "humano.ai", text: "I own client projects from scoping to sign-off, as product owner and tech lead. I manage two QA engineers and two forward deployed engineers, and I run hiring." },
-  { href: "https://bumi.com.my", label: "Run Bumi's lending platform", icon: "/icons/bumi.com.my.png", source: "bumi.com.my", text: "A Malaysian consumer lender takes loan applications, checks identities and approves borrowers on the platform I built. It has been live since July 2026. AI reads payslips and bank statements so underwriters don't have to, and anything doubtful goes to a person. No borrower is turned down by a machine." },
-  { href: "https://www.equisoft.com", label: "Ship the Equisoft RFP platform", icon: "/icons/equisoft.com.png", source: "equisoft.com", text: "Equisoft's team answers RFPs from 1,200+ approved answers instead of a blank page. Any claim the sources don't back up is flagged before a client sees it. The data stays in Canada, which the banks buying from Equisoft require." },
-  { href: "https://humano.ai", label: "Build Wildchild AI OS", icon: "/icons/humano.ai.png", source: "humano.ai", text: "This is the platform Humano uses to run AI agents for many clients at once. I led its rebuild, which left the team with a much smaller system to run and change." },
-  { href: "https://livetwin.ai", label: "Grow livetwin.ai", icon: "/icons/livetwin.ai.png", source: "livetwin.ai", text: "LiveTwin makes AI video twins of real people. I built the part that lets a twin look things up and take actions while it talks." },
-  { href: "https://admix.software", label: "Keep admix.software moving", icon: "/icons/admix.software.png", source: "admix.software", text: "I bootstrapped it to 500+ users in its first year with no outside money. It puts 300+ AI models in one place." },
-];
-
-const experience = [
-  { org: "Humano", role: "Engineering Lead / Forward Deployed Engineer", years: "2024–now", active: true, text: "I lead delivery for LiveTwin, Wildchild, Bumi and Equisoft. Every AI system we hand to a client is tested, monitored, reviewed by people and alerts us when something drifts, so we hear about problems before their customers do." },
-  { org: "Fyndry", role: "Founder, side project", years: "2025–now", active: true, text: "People at Humano ask for a change in Slack. An AI agent makes it, tests it and sends it for review, so small requests stop waiting in an engineer's queue." },
-  { org: "AstroMVP", role: "Founder & CEO", years: "2024–2025", text: "I got 50+ funded startups a first product in front of users, usually within 14 days. Their founders raised $28M in total." },
-  { org: "Bounty Media", role: "Senior Product Engineer", years: "2022–2025", text: "I built the paywall, the part of the product that makes the money, for 1 to 3 million daily users." },
-  { org: "Upwork", role: "Senior Full-stack Developer", years: "2021–2023", text: "I delivered for 50+ clients in the US, Canada and the UK, earned Top Rated Plus status and billed over $150K." },
-  { org: "Rabbit Care, Senna Labs, Oozou, OKKAMI", role: "Engineering Manager, Solutions Architect, Engineer", years: "2018–2022", text: "In Bangkok I led two engineering teams, took over ageing products so they could keep shipping, and connected payment providers so customers could pay." },
-  { org: "Various companies", role: "Web Developer", years: "2013–2018", text: "In Sydney I built about 100 applications for businesses in Australia, the Netherlands and Germany." },
-];
+const ext = { target: "_blank", rel: "noopener noreferrer" };
 ---
 
 <Layout
-  title="Alireza Bashiri, applied AI engineer and engineering lead at Humano"
-  description="Alireza Bashiri is an applied AI engineer and engineering lead at Humano in Bangkok. He ships AI systems that a consumer lender and an insurance software company run every day, and has launched products for 50+ startups."
+  title="Alireza Bashiri"
+  description="Alireza Bashiri is an applied AI engineer and engineering lead at Humano in Bangkok. He ships AI systems that a consumer lender and an insurance software company run every day."
+  active="about"
 >
-  <BriefHero
-    liveNoun="Log"
-    blurb="I'm Alireza Bashiri, an applied AI engineer and engineering lead at Humano, in Bangkok. I build AI systems for lenders and insurance companies that keep working after I hand them over."
-  />
-
-  <main class="content" id="briefContent">
-    {
-      latest && (
-        <section class="brief-section brief-section--boxed push-section">
-          <h2 class="section-title push-title">Start with the latest</h2>
-          <div class="section-body">
-            <div class="push-body">
-              <h3 class="push-topic">{latest.data.title}</h3>
-              {latest.data.description && <p class="push-text">{latest.data.description}</p>}
-            </div>
-            <a class="push-badge" href={`/${latest.slug}`} aria-label={`Read ${latest.data.title}`}>
-              <div class="push-star">
-                <span class="push-star-text">Read<br />it <span class="star-arrow">→</span></span>
-              </div>
-            </a>
-          </div>
-        </section>
-      )
-    }
-
-    <section class="brief-section brief-section--inline">
-      <h2 class="section-title">What I'm working on</h2>
-      <div class="section-body">
-        {
-          building.map((b) => (
-            <article class="todo-item">
-              <div class="todo-item-surface">
-                <label class="todo-checkbox">
-                  <input type="checkbox" aria-label={b.label} />
-                  <span class="todo-check" />
-                </label>
-                <div class="todo-content">
-                  <div class="todo-head">
-                    <h3 class="todo-label">
-                      <a href={b.href} target="_blank" rel="noopener">{b.label}</a>{" "}
-                      <a class="source-icon" href={b.href} target="_blank" rel="noopener" style="--tilt: 0deg; --hover-tilt: 8deg">
-                        <img src={b.icon} alt="" width="24" height="24" />
-                        <span class="source-tip">Open {b.source}</span>
-                      </a>
-                      <img class="avatar-img" alt="" loading="lazy" src="/me.jpg" />
-                    </h3>
-                  </div>
-                  <p class="todo-context">{b.text}</p>
-                </div>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-    </section>
-
-    <section class="brief-section">
-      <h2 class="section-title">Where I've worked</h2>
-      <div class="section-body">
-        {
-          experience.map((e, i) => (
-            <article class="item">
-              <span class="item-num">{String(i + 1).padStart(2, "0")}</span>
-              <div class="item-body">
-                <div class="item-head">
-                  <h3 class="item-title">
-                    {e.org}
-                    <span class="item-tag">{e.years}</span>
-                  </h3>
-                </div>
-                <div class="item-text">
-                  <p>{e.text}</p>
-                </div>
-                <div class="item-source">{e.role}</div>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-    </section>
-
-    <section class="brief-section">
-      <h2 class="section-title">All posts</h2>
-      <div class="section-body">
-        <PostList posts={posts} />
-      </div>
-    </section>
-
-    <ElsewhereCard />
-  </main>
-
-  <BriefFooter />
+  <div class="flex flex-1 items-start space-x-4">
+    <div class="w-full md:w-9/12">
+      <Prose>
+        <p>
+          I'm an applied AI engineer living in Bangkok, Thailand. I'm currently the engineering lead and a
+          forward deployed engineer at <a {...ext} href="https://humano.ai">Humano</a>, where I own client
+          projects from scoping to sign-off.
+        </p>
+        <p>
+          I built the lending platform behind <a {...ext} href="https://bumi.com.my">Bumi</a>, a Malaysian
+          consumer lender. It has taken loan applications, checked identities and approved borrowers since July
+          2026. AI reads payslips and bank statements so underwriters don't have to, and anything doubtful goes to
+          a person. No borrower is turned down by a machine.
+        </p>
+        <p>
+          I also built the RFP platform at <a {...ext} href="https://www.equisoft.com">Equisoft</a>. Their team
+          answers RFPs from 1,200+ approved answers instead of a blank page, any claim the sources don't back up
+          is flagged before a client sees it, and the data stays in Canada because the banks buying from Equisoft
+          require it. I also lead the work on <a {...ext} href="https://livetwin.ai">LiveTwin</a> and on Wildchild,
+          Humano's platform for running AI agents for many clients at once.
+        </p>
+        <p>
+          I founded AstroMVP, which got 50+ funded startups a first product in front of users, usually within 14
+          days. Their founders raised $28M in total. I bootstrapped
+          <a {...ext} href="https://admix.software">Admix</a> to 500+ users in its first year, and built the
+          paywall for a product with 1 to 3 million daily users at Bounty Media.
+        </p>
+        <p>
+          I've been building software for businesses since 2013, first in Sydney and then in Bangkok, where I led
+          engineering teams at Rabbit Care, Senna Labs, Oozou and OKKAMI. I <a href="/blog">write</a> about the
+          things I build.
+        </p>
+      </Prose>
+    </div>
+  </div>
 </Layout>
-
-<script is:inline>
-  for (const item of document.querySelectorAll(".todo-item")) {
-    item.addEventListener("mouseenter", () => item.classList.add("is-active"));
-    item.addEventListener("mouseleave", () => item.classList.remove("is-active"));
-  }
-</script>

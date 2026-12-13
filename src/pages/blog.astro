@@ -1,29 +1,32 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "../components/layout.astro";
-import BriefHero from "../components/brief-hero.astro";
-import BriefFooter from "../components/brief-footer.astro";
-import PostList from "../components/post-list.astro";
 import getPostDate from "../lib/get-post-date";
+import formatDate from "../lib/format-date";
 
 const posts = (await getCollection("posts"))
   .filter((post) => !post.data.unlisted)
   .sort((a, b) => getPostDate(b).getTime() - getPostDate(a).getTime());
 ---
 
-<Layout title="Blog — al3rez" description="Posts about software and the tools I build for myself.">
-  <BriefHero
-    title="Archive"
-    painting={3}
-    edgeLeft={`${posts.length} POSTS`}
-    edgeRight="AL3REZ.COM"
-    blurb="These are all my posts, newest first. Most are about tools I built because the existing ones annoyed me."
-  />
-  <main class="content" id="briefContent">
-    <section class="brief-section">
-      <h2 class="section-title">All posts</h2>
-      <div class="section-body"><PostList posts={posts} /></div>
-    </section>
-  </main>
-  <BriefFooter />
+<Layout title="Writing — Alireza Bashiri" description="Posts by Alireza Bashiri." active="writing">
+  <div class="flex flex-col divide-y divide-gray-50 dark:divide-zinc-800 -mt-[14px]">
+    {
+      posts.map((post) => (
+        <a
+          class="text-gray-900 dark:text-gray-100 hover:text-gray-900/70 dark:hover:text-gray-100/70 transition-all"
+          href={`/${post.slug}`}
+        >
+          <div class="flex pb-4 md:pb-2 pt-3 flex-col md:flex-row items-start">
+            <div class="flex-auto md:w-9/12 relative top-[2px]">
+              <h1 class="nimbus">{post.data.title}</h1>
+            </div>
+            <div class="md:w-3/12 md:pl-4 md:shrink-0 text-sm relative top-px text-gray-400">
+              {formatDate(getPostDate(post))}
+            </div>
+          </div>
+        </a>
+      ))
+    }
+  </div>
 </Layout>

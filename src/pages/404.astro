@@ -1,16 +1,13 @@
 ---
 import Layout from "../components/layout.astro";
-import BriefHero from "../components/brief-hero.astro";
-import BriefFooter from "../components/brief-footer.astro";
+import Prose from "../components/prose.astro";
 ---
 
-<Layout title="Page not found — al3rez" description="The page you were looking for does not exist." noindex>
-  <BriefHero
-    title="Missing Page"
-    painting={1}
-    edgeLeft="ERROR 404"
-    edgeRight="AL3REZ.COM"
-    blurb="There's no page at this address. <a href='/'>Head back to the index</a>."
-  />
-  <BriefFooter />
+<Layout title="Page not found — Alireza Bashiri" description="The page you were looking for does not exist." noindex>
+  <div class="flex flex-1 items-start">
+    <div class="w-full md:w-9/12">
+      <h1 class="nimbus md:mb-11">Page not found</h1>
+      <Prose><p>There's no page at this address. <a href="/">Go back home</a>.</p></Prose>
+    </div>
+  </div>
 </Layout>

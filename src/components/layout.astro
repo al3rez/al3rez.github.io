@@ -7,11 +7,11 @@ interface Props {
   publishedTime?: string;
   noindex?: boolean;
   headline?: string;
+  active?: "about" | "writing" | "";
 }
 
-import "../css/brief.css";
-import "../css/connect-apps.css";
-import "../css/site.css";
+import "../css/mh.css";
+import Shell from "./shell.astro";
 
 const {
   title,
@@ -21,6 +21,7 @@ const {
   publishedTime,
   noindex = false,
   headline,
+  active = "",
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
@@ -76,7 +77,7 @@ const jsonLd =
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth XS7LIa_variable Dc8m1q_variable">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -131,16 +132,14 @@ const jsonLd =
     />
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
 
-    <link rel="preload" href="/fonts/Exposure-550.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/Exposure-550-Italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/mh/82f10de28ac653a6-s.p.16jqoopzq5m_9.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/mh/841cf768f2e531bc-s.p.10mmioanno57p.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/mh/07c7676b89ed2778-s.p.45535valc9rzk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/mh/Nimbus-Sans-D-OT-Bold-Extended_32745.ttf" as="font" crossorigin />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
-  <body>
-    <div class="page">
-      <div class="brief-scale">
-        <slot />
-      </div>
-    </div>
+  <body class="antialiased text-gray-800 dark:text-white">
+    <Shell active={active}><slot /></Shell>
   </body>
 </html>

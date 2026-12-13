@@ -9,7 +9,8 @@ export default defineConfig({
   trailingSlash: "never",
   markdown: {
     shikiConfig: {
-      theme: "one-light",
+      themes: { light: "one-light", dark: "one-dark-pro" },
+      defaultColor: false,
     },
   },
 });
